@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   keywords: [
     "Upcoming IPOs 2026",
     "GMP of Upcoming IPO",
-    "Forthcoming IPO GMP",
-    "Upcoming IPO GMP",
+   
     "New IPO Calendar",
     "Upcoming Mainboard IPOs",
     "Upcoming SME Issues",
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/ipo/upcoming`,
     type: "website",
     locale: "en_IN",
-    siteName: "ipo-premium",
+    siteName: "IPO Premium",
   },
   twitter: {
     card: "summary_large_image",
@@ -53,7 +52,7 @@ export default async function UpcomingIpoPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Upcoming IPOs in India 2024–25",
+    name: "Upcoming IPOs in India 2026",
     numberOfItems: Math.min(initialItems.length, 25),
     itemListElement: initialItems.slice(0, 25).map((ipo, index) => ({
       "@type": "ListItem",

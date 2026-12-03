@@ -23,7 +23,7 @@ export function SeoContentSection() {
         </h2>
         <p className="text-mut text-xs sm:text-sm mt-1.5 max-w-3xl leading-relaxed">
           Everything you need to know about Initial Public Offerings (IPO), live{" "}
-          <Link href="/ipo-gmp" className="text-accent font-medium hover:underline">
+          <Link href="/ipo/live" className="text-accent font-medium hover:underline">
             IPO premium indications &amp; price bands
           </Link>
           ,{" "}
@@ -47,7 +47,7 @@ export function SeoContentSection() {
             </h3>
             <p className="text-xs sm:text-sm text-mut leading-relaxed">
               Public issue price bands (Floor Price to Cap Price) are discovered through institutional and retail bidding during the open subscription window. Track live{" "}
-              <Link href="/ipo-gmp" className="text-accent font-semibold hover:underline">
+              <Link href="/ipo/live" className="text-accent font-semibold hover:underline">
                 IPO Premium Tracker
               </Link>{" "}
               to gauge pre-listing market interest and projected listing price levels.

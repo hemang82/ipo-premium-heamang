@@ -86,10 +86,10 @@ export function KeyDatesTimeline({ dates }: KeyDatesTimelineProps) {
             Key IPO Lifecycle &amp; Dates
           </span>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-card2 border border-line text-mut flex items-center gap-1">
+        {/* <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-card2 border border-line text-mut flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
           T+3 Framework
-        </span>
+        </span> */}
       </div>
 
       {/* Stepper with Pixel-Perfect Central Connecting Line */}

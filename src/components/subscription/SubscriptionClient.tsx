@@ -359,7 +359,7 @@ export function SubscriptionClient({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <Link
-              href="/ipo-gmp"
+              href="/ipo/live"
               className="group p-5 rounded-2xl bg-card2/40 border border-line hover:border-accent/40 transition-all flex flex-col justify-between space-y-3"
             >
               <div className="space-y-1.5">

@@ -12,7 +12,7 @@ export function TrendingKeywordsDirectory({ ipos = [] }: TrendingKeywordsDirecto
     { label: "Live IPOs (Mainboard & SME)", href: "/ipo/live" },
     { label: "Upcoming IPOs Calendar", href: "/ipo/upcoming" },
     { label: "Listed IPOs & Historical Gains", href: "/ipo/listed" },
-    { label: "Live IPO Market Tracker", href: "/ipo-gmp" },
+    { label: "Live IPO Market Tracker", href: "/ipo/live" },
     { label: "Live IPO Subscription Status", href: "/subscription" },
     { label: "Closing Today IPO Alerts", href: "/ipo/live?status=Close+Today" },
   ];

@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
     };
   }
 
-  const canonicalUrl = `${SITE_URL}/articles/${article.slug}/`;
+  const canonicalUrl = `${SITE_URL}/articles/${article.slug}`;
 
   return {
     title: article.title,
@@ -55,6 +55,13 @@ export async function generateMetadata({ params }: ArticleDetailPageProps): Prom
       description: article.excerpt,
       url: canonicalUrl,
       type: "article",
+      locale: "en_IN",
+      siteName: "IPO Premium",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
     },
   };
 }
@@ -191,7 +198,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <Link
-              href="/ipo-gmp"
+              href="/ipo/live"
               className="p-3.5 rounded-xl bg-card2/50 border border-line hover:border-accent hover:bg-card transition-all group flex items-center justify-between"
             >
               <div className="flex items-center gap-3">

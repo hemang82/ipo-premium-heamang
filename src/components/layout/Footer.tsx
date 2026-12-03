@@ -30,7 +30,7 @@ export function Footer() {
               <li><Link href="/ipo/live" className="hover:text-accent transition-colors">Live IPOs</Link></li>
               <li><Link href="/ipo/upcoming" className="hover:text-accent transition-colors">Upcoming IPOs</Link></li>
               <li><Link href="/ipo/listed" className="hover:text-accent transition-colors">Listed IPOs</Link></li>
-              <li><Link href="/ipo-gmp" className="hover:text-accent transition-colors">IPO Market Tracker</Link></li>
+              <li><Link href="/ipo/live" className="hover:text-accent transition-colors">IPO Market Tracker</Link></li>
               <li><Link href="/subscription" className="hover:text-accent transition-colors">IPO Subscription Status</Link></li>
               <li><Link href="/ipo/live?status=Close+Today" className="hover:text-accent transition-colors">Closing Today IPOs</Link></li>
             </ul>

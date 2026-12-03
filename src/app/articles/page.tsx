@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { staticArticles } from "@/lib/articles-data";
 import { Card } from "@/components/ui/Card";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, getBreadcrumbSchema } from "@/lib/seo";
 import { BookOpen, Clock, ArrowRight, TrendingUp, BarChart3, FileCheck2, Calculator } from "lucide-react";
 
 export const revalidate = 10;
@@ -20,11 +20,35 @@ export const metadata: Metadata = {
     "How to Increase Allotment Chances",
     "Mainboard vs SME Comparison",
   ],
+  openGraph: {
+    title: "IPO Guides & Research Articles | IPO Premium",
+    description:
+      "Comprehensive educational guides on IPO valuation, allotment optimization, SEBI regulations, and primary market strategies.",
+    url: `${SITE_URL}/articles`,
+    type: "website",
+    locale: "en_IN",
+    siteName: "IPO Premium",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IPO Guides & Research Articles | IPO Premium",
+    description:
+      "Master the primary market with research-backed guides covering allotment optimization, SEBI regulations, and SME IPO selection.",
+  },
 };
 
 export default function ArticlesIndexPage() {
+  const breadcrumbSchema = getBreadcrumbSchema([
+    { name: "Home", url: SITE_URL },
+    { name: "Articles & Guides", url: `${SITE_URL}/articles` },
+  ]);
+
   return (
     <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-xs font-semibold text-accent mb-4">
@@ -100,7 +124,7 @@ export default function ArticlesIndexPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
           <Link
-            href="/ipo-gmp"
+            href="/ipo/live"
             className="group p-5 rounded-2xl bg-card2/40 border border-line hover:border-accent/40 transition-all flex flex-col justify-between space-y-3"
           >
             <div className="space-y-1.5">
@@ -116,7 +140,7 @@ export default function ArticlesIndexPage() {
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent group-hover:underline pt-2">
-              View Live GMP <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              View Live IPO Market <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </span>
           </Link>
 

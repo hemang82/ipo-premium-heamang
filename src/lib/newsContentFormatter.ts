@@ -16,7 +16,7 @@ export function formatNewsArticleHtml(raw?: string): string {
   // 2. Normalize hardcoded external reference links to internal app routes
   content = content.replace(
     /https?:\/\/(?:www\.)?ipo-trend\.com\/ipo-gmp\b/gi,
-    "/ipo-gmp"
+    "/ipo/live"
   );
   content = content.replace(
     /https?:\/\/(?:www\.)?ipo-trend\.com\/subscription\b/gi,

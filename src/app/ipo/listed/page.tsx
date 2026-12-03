@@ -53,7 +53,7 @@ export default async function ListedIpoPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Recently Listed IPOs in India 2024–25",
+    name: "Recently Listed IPOs in India 2026",
     numberOfItems: Math.min(initialItems.length, 25),
     itemListElement: initialItems.slice(0, 25).map((ipo, index) => ({
       "@type": "ListItem",

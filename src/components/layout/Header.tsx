@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
@@ -18,6 +18,13 @@ import {
   ShieldCheck,
   Layers,
   HelpCircle,
+  Wallet,
+  Scale,
+  Landmark,
+  Receipt,
+  Briefcase,
+  GitCompare,
+  ArrowRight,
 } from "lucide-react";
 
 // ─── IPO dropdown sub-links ───────────────────────────────────────────────────
@@ -66,10 +73,10 @@ const moreSubLinks = [
     desc: "In-depth IPO analysis, reviews & guides",
   },
   {
-    label: "IPO Lot Calculator",
-    href: "/tools/lot-calculator",
+    label: "All IPO Calculators & Tools",
+    href: "/tools",
     icon: Calculator,
-    desc: "Calculate retail & HNI lot investment amounts",
+    desc: "35 free IPO lot, tax, HNI & SME calculators",
   },
   {
     label: "IPO FAQs",
@@ -94,16 +101,20 @@ const moreSubLinks = [
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [ipoDropdownOpen, setIpoDropdownOpen] = useState(false);
+  const [toolsDropdownOpen, setToolsDropdownOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   const ipoDropdownRef = useRef<HTMLDivElement>(null);
+  const toolsDropdownRef = useRef<HTMLDivElement>(null);
   const moreDropdownRef = useRef<HTMLDivElement>(null);
 
   // Close all menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setIpoDropdownOpen(false);
+    setToolsDropdownOpen(false);
     setMoreDropdownOpen(false);
   }, [pathname]);
 
@@ -120,6 +131,9 @@ export function Header() {
     function handleClickOutside(e: MouseEvent) {
       if (ipoDropdownRef.current && !ipoDropdownRef.current.contains(e.target as Node)) {
         setIpoDropdownOpen(false);
+      }
+      if (toolsDropdownRef.current && !toolsDropdownRef.current.contains(e.target as Node)) {
+        setToolsDropdownOpen(false);
       }
       if (moreDropdownRef.current && !moreDropdownRef.current.contains(e.target as Node)) {
         setMoreDropdownOpen(false);
@@ -171,6 +185,7 @@ export function Header() {
               <button
                 onClick={() => {
                   setIpoDropdownOpen((o) => !o);
+                  setToolsDropdownOpen(false);
                   setMoreDropdownOpen(false);
                 }}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all ${
@@ -243,9 +258,9 @@ export function Header() {
 
             {/* B. IPO Market */}
             <Link
-              href="/ipo-gmp"
+              href="/ipo/live"
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all ${
-                pathname === "/ipo-gmp"
+                pathname === "/ipo/live"
                   ? "text-accent font-bold bg-accent/8"
                   : "text-tx hover:text-accent hover:bg-card2 font-semibold"
               }`}
@@ -292,12 +307,172 @@ export function Header() {
               News
             </Link>
 
+            {/* F. Tools Mega Dropdown */}
+            <div ref={toolsDropdownRef} className="relative">
+              <button
+                onMouseEnter={() => router.prefetch("/tools")}
+                onClick={() => {
+                  setToolsDropdownOpen((o) => !o);
+                  setIpoDropdownOpen(false);
+                  setMoreDropdownOpen(false);
+                }}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all ${
+                  pathname?.startsWith("/tools")
+                    ? "text-accent font-semibold bg-accent/8"
+                    : "text-tx hover:text-accent hover:bg-card2"
+                }`}
+              >
+                <Calculator className="w-4 h-4 text-accent" />
+                Tools
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${toolsDropdownOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+
+              {toolsDropdownOpen && (
+                <div className="absolute top-full right-0 lg:left-0 mt-2 w-[540px] max-w-[92vw] bg-card border border-line rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.14)] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="grid grid-cols-2 divide-x divide-line p-4 gap-4">
+                    {/* Left Column */}
+                    <div className="space-y-4 pr-2">
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          Application &amp; Allotment
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/allotment-probability" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Sparkles className="w-4 h-4 text-mut shrink-0" />
+                            <span>Allotment Probability</span>
+                          </Link>
+                          <Link href="/tools/ipo-application-amount" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Wallet className="w-4 h-4 text-mut shrink-0" />
+                            <span>Application Amount</span>
+                          </Link>
+                          <Link href="/tools/lot-size" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Calculator className="w-4 h-4 text-mut shrink-0" />
+                            <span>Lot Calculator</span>
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          Returns &amp; Profit
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/listing-gain" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <TrendingUp className="w-4 h-4 text-mut shrink-0" />
+                            <span>Listing Gain</span>
+                          </Link>
+                          <Link href="/tools/listing-day-profit-loss" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Receipt className="w-4 h-4 text-mut shrink-0" />
+                            <span>Listing-Day Net P/L</span>
+                          </Link>
+                          <Link href="/tools/ipo-roi" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <BarChart3 className="w-4 h-4 text-mut shrink-0" />
+                            <span>IPO ROI Calculator</span>
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          Tax &amp; Charges
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/capital-gains-tax" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Landmark className="w-4 h-4 text-mut shrink-0" />
+                            <span>Capital Gains Tax</span>
+                          </Link>
+                          <Link href="/tools/net-proceeds" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Receipt className="w-4 h-4 text-mut shrink-0" />
+                            <span>Net Proceeds</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="space-y-4 pl-4">
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          HNI &amp; Comparison
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/hni-funding-cost" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Layers className="w-4 h-4 text-mut shrink-0" />
+                            <span>HNI Funding Cost</span>
+                          </Link>
+                          <Link href="/tools/hni-breakeven-price" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Scale className="w-4 h-4 text-mut shrink-0" />
+                            <span>HNI Break-Even Price</span>
+                          </Link>
+                          <Link href="/tools/ipo-compare" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <GitCompare className="w-4 h-4 text-mut shrink-0" />
+                            <span>Compare IPOs</span>
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          SME IPO Tools
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/sme-lot-size" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Briefcase className="w-4 h-4 text-mut shrink-0" />
+                            <span>SME Lot Size</span>
+                          </Link>
+                          <Link href="/tools/sme-minimum-investment" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Wallet className="w-4 h-4 text-mut shrink-0" />
+                            <span>SME Min Investment</span>
+                          </Link>
+                          <Link href="/tools/sme-migration-eligibility" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <TrendingUp className="w-4 h-4 text-mut shrink-0" />
+                            <span>SME Migration Check</span>
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>
+                        <p className="text-[11px] font-bold text-mut uppercase tracking-wider mb-2 px-2">
+                          Valuation &amp; RHP
+                        </p>
+                        <div className="space-y-0.5">
+                          <Link href="/tools/pe-ratio" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <BarChart3 className="w-4 h-4 text-mut shrink-0" />
+                            <span>P/E Ratio Calculator</span>
+                          </Link>
+                          <Link href="/tools/fair-value-estimator" className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-sm font-semibold text-tx hover:bg-card2 hover:text-accent transition-colors">
+                            <Scale className="w-4 h-4 text-mut shrink-0" />
+                            <span>Fair Value Estimator</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Bar */}
+                  <Link
+                    href="/tools"
+                    className="flex items-center justify-between px-4 py-3 bg-accent/10 hover:bg-accent/15 border-t border-line text-xs font-bold text-accent transition-colors"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Calculator className="w-4 h-4" />
+                      Browse all 35 tools — search &amp; filter by category
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              )}
+            </div>
+
             {/* F. More Dropdown (Articles & Calculator) */}
             <div ref={moreDropdownRef} className="relative">
               <button
                 onClick={() => {
                   setMoreDropdownOpen((o) => !o);
                   setIpoDropdownOpen(false);
+                  setToolsDropdownOpen(false);
                 }}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all ${
                   isMoreActive
@@ -450,16 +625,16 @@ export function Header() {
 
               {/* IPO Market */}
               <Link
-                href="/ipo-gmp"
+                href="/ipo/live"
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-                  pathname === "/ipo-gmp"
+                  pathname === "/ipo/live"
                     ? "bg-accent/15 text-accent border border-accent/20"
                     : "text-tx hover:bg-card2/80"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Sparkles className={`w-4 h-4 ${pathname === "/ipo-gmp" ? "text-accent" : "text-mut"}`} />
+                  <Sparkles className={`w-4 h-4 ${pathname === "/ipo/live" ? "text-accent" : "text-mut"}`} />
                   <span>IPO Market</span>
                 </div>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-500">
@@ -500,6 +675,25 @@ export function Header() {
                 </div>
                 <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-500">
                   Direct
+                </span>
+              </Link>
+
+              {/* Tools Module */}
+              <Link
+                href="/tools"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                  pathname?.startsWith("/tools")
+                    ? "bg-accent/15 text-accent border border-accent/20"
+                    : "text-tx hover:bg-card2/80"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Calculator className="w-4 h-4 text-accent" />
+                  <span>IPO Tools &amp; Calculators</span>
+                </div>
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-accent/10 text-accent">
+                  Free
                 </span>
               </Link>
 

@@ -224,7 +224,7 @@ export function FaqClient() {
         </Link>
 
         <Link
-          href="/ipo-gmp"
+          href="/ipo/live"
           className="p-5 rounded-2xl bg-card border border-line hover:border-accent/60 transition-all group flex flex-col justify-between space-y-3 shadow-xs"
         >
           <div className="space-y-2">

@@ -99,7 +99,7 @@ export function HeroSection({ stats }: HeroSectionProps) {
 
         {/* Simple & SEO-Friendly Direct Pill */}
         <Link
-          href="/ipo-gmp"
+          href="/ipo/live"
           className="group inline-flex items-center gap-2 px-3 py-1 rounded-full bg-card2/80 hover:bg-card border border-line hover:border-accent/40 text-xs text-tx transition-all mb-2.5 shadow-2xs"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />

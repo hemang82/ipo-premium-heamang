@@ -351,7 +351,7 @@ export function IpoDetailsClientLayout({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {/* Tool Card 1: Live GMP Tracker */}
               <Link
-                href="/ipo-gmp"
+                href="/ipo/live"
                 className="group p-5 rounded-2xl bg-card2/50 border border-line hover:border-accent/50 hover:bg-card2 transition-all flex flex-col justify-between space-y-3 shadow-2xs"
               >
                 <div className="space-y-2">

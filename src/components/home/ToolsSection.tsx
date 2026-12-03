@@ -4,10 +4,10 @@ import { Calculator, Flame, Newspaper, ArrowRight } from "lucide-react";
 export function ToolsSection() {
   const tools = [
     {
-      title: "IPO Profit & Lot Calculator",
-      desc: "Calculate required investment outlay, minimum lot size, bidding limits, and estimated listing gain projections.",
-      href: "/tools/lot-calculator",
-      cta: "Open Calculator",
+      title: "IPO Profit & Lot Calculators",
+      desc: "Explore 34+ free offline calculators for lot sizing, allotment odds, net listing P/L, STCG/LTCG tax & SME rules.",
+      href: "/tools",
+      cta: "Explore All Tools",
       icon: Calculator,
       color: "text-amber-500",
       bg: "bg-amber-500/10 border-amber-500/20",
@@ -15,7 +15,7 @@ export function ToolsSection() {
     {
       title: "Live IPO Market Tracker",
       desc: "Track real-time indicative market indicators, price band ranges, and expected listing projections updated daily.",
-      href: "/ipo-gmp",
+      href: "/ipo/live",
       cta: "Check Market Rates",
       icon: Flame,
       color: "text-orange-500",

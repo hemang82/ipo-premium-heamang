@@ -248,7 +248,7 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
                 </span>
                 <div className="flex items-center gap-2">
                   <Link
-                    href="/ipo-gmp"
+                    href="/ipo/live"
                     className="px-3 py-1.5 rounded-lg font-semibold bg-accent/15 text-accent border border-accent/25 hover:bg-accent hover:text-accent-foreground transition-all"
                   >
                     IPO Market 

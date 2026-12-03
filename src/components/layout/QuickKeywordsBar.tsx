@@ -40,7 +40,7 @@ const QUICK_SEO_LINKS: QuickLinkItem[] = [
   },
   {
     label: "Live IPO Tracker",
-    href: "/ipo-gmp",
+    href: "/ipo/live",
     icon: Flame,
     variant: "accent",
   },
